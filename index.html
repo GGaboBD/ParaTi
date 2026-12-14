@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Feliz Cumpleaños, Mami</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <main class="page">
+    <!-- Hero / Portada -->
+    <header class="hero" id="inicio">
+      <div class="hero-inner reveal">
+        <span class="eyebrow">Un detalle hecho con cariño</span>
+        <h1 class="hero-title">
+          Feliz cumpleaños, <em>Mami</em>
+        </h1>
+        <p class="hero-subtitle">
+          Guardamos aquí algunos de nuestros momentos favoritos contigo, para recordarte siempre lo mucho que te queremos.
+        </p>
+
+        <!-- Interactive Birthday Candle -->
+        <div class="candle-stage" aria-live="polite">
+          <button
+            type="button"
+            class="candle-trigger"
+            id="candle-btn"
+            aria-label="Soplar la velita de cumpleaños"
+          >
+            <div class="candle-glow" id="candle-glow" aria-hidden="true"></div>
+            <svg
+              class="candle-svg"
+              viewBox="0 0 80 128"
+              width="72"
+              height="115"
+              aria-hidden="true"
+            >
+              <!-- Smoke wisps (shown when blown out) -->
+              <g class="smoke-group" id="smoke-group">
+                <path class="smoke smoke-1" d="M40 34 C37 26, 44 20, 39 10" />
+                <path class="smoke smoke-2" d="M40 34 C44 25, 36 18, 42 7" />
+              </g>
+              <!-- Flame -->
+              <g class="flame-group" id="flame-group">
+                <path
+                  class="flame-outer"
+                  d="M40 8 C48 20, 50 30, 40 36 C30 30, 32 20, 40 8 Z"
+                />
+                <path
+                  class="flame-inner"
+                  d="M40 16 C44 23, 45 29, 40 34 C35 29, 36 23, 40 16 Z"
+                />
+              </g>
+              <!-- Wick -->
+              <line x1="40" y1="35" x2="40" y2="43" stroke="#3B2F2A" stroke-width="2" stroke-linecap="round" />
+              <!-- Wax drips & body -->
+              <rect x="28" y="43" width="24" height="68" rx="6" fill="#F5EDE0" stroke="#E5D7C3" stroke-width="1.5" />
+              <path d="M28 52 Q34 59 34 66 Q34 70 31 70 Q28 70 28 65 Z" fill="#FFFDF9" opacity="0.85" />
+              <path d="M52 49 Q47 54 47 60 Q47 63 49.5 63 Q52 63 52 58 Z" fill="#FFFDF9" opacity="0.75" />
+              <!-- Diagonal ribbon stripe -->
+              <path d="M28 76 L52 64 L52 72 L28 84 Z" fill="#B55246" opacity="0.22" />
+              <path d="M28 92 L52 80 L52 88 L28 100 Z" fill="#B55246" opacity="0.22" />
+              <!-- Base plate -->
+              <ellipse cx="40" cy="113" rx="26" ry="5" fill="#E6DAC8" />
+            </svg>
+            <span class="candle-action" id="candle-action">Toca para soplar la velita</span>
+          </button>
+          <p class="wish-message" id="wish-message">
+            ¡Pide un deseo! Que este nuevo año te regale salud, alegría y muchos momentos juntos.
+          </p>
+        </div>
+
+        <a href="#recuerdos" class="scroll-cue">
+          <span>Ver nuestros recuerdos</span>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M8 3v10m0 0l-4-4m4 4l4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </a>
+      </div>
+    </header>
+
+    <!-- Galería de Recuerdos -->
+    <section class="gallery-section" id="recuerdos" aria-labelledby="gallery-heading">
+      <div class="section-header reveal">
+        <span class="section-kicker">Álbum familiar</span>
+        <h2 class="section-title" id="gallery-heading">Momentos que atesoramos</h2>
+        <p class="section-desc">Haz clic en cualquier foto para verla en grande.</p>
+      </div>
+
+      <div class="gallery-grid" id="gallery-grid">
+        <!-- Cards rendered/enhanced cleanly in HTML for instant paint & SEO/accessibility -->
+        <article class="photo-card reveal" data-index="0">
+          <button type="button" class="photo-trigger" aria-label="Abrir recuerdo: Desde siempre">
+            <div class="photo-frame ratio-landscape">
+              <img
+                src="assets/photos/01-jardin.png"
+                alt="Mami sonriendo en el jardín abrazando a su hijo pequeño"
+                loading="lazy"
+                style="object-position: center 30%;"
+              />
+            </div>
+            <div class="photo-meta">
+              <span class="photo-tag">Desde siempre</span>
+              <p class="photo-caption">Tu abrazo ha sido nuestro lugar seguro desde el primer día.</p>
+            </div>
+          </button>
+        </article>
+
+        <article class="photo-card reveal" data-index="1">
+          <button type="button" class="photo-trigger" aria-label="Abrir recuerdo: Sonrisas de cerca">
+            <div class="photo-frame ratio-portrait">
+              <img
+                src="assets/photos/02-abrazos.png"
+                alt="Selfie de Mami sonriendo junto a sus dos hijos"
+                loading="lazy"
+                style="object-position: center 28%;"
+              />
+            </div>
+            <div class="photo-meta">
+              <span class="photo-tag">Sonrisas</span>
+              <p class="photo-caption">Esas tardes juntos donde no hace falta nada más para ser felices.</p>
+            </div>
+          </button>
+        </article>
+
+        <article class="photo-card reveal" data-index="2">
+          <button type="button" class="photo-trigger" aria-label="Abrir recuerdo: En familia">
+            <div class="photo-frame ratio-square">
+              <img
+                src="assets/photos/03-familia.png"
+                alt="Retrato familiar en las escaleras"
+                loading="lazy"
+                style="object-position: center 20%;"
+              />
+            </div>
+            <div class="photo-meta">
+              <span class="photo-tag">En familia</span>
+              <p class="photo-caption">Crecimos, pero seguimos buscando salir todos juntos en la foto.</p>
+            </div>
+          </button>
+        </article>
+
+        <article class="photo-card reveal" data-index="3">
+          <button type="button" class="photo-trigger" aria-label="Abrir recuerdo: Paso a paso">
+            <div class="photo-frame ratio-portrait">
+              <img
+                src="assets/photos/04-escaleras.png"
+                alt="Mami con sus dos hijos sentados en las escaleras al atardecer"
+                loading="lazy"
+                style="object-position: center 32%;"
+              />
+            </div>
+            <div class="photo-meta">
+              <span class="photo-tag">Paso a paso</span>
+              <p class="photo-caption">Cada salida contigo se convierte en una historia para recordar.</p>
+            </div>
+          </button>
+        </article>
+
+        <article class="photo-card reveal" data-index="4">
+          <button type="button" class="photo-trigger" aria-label="Abrir recuerdo: Aire puro">
+            <div class="photo-frame ratio-portrait">
+              <img
+                src="assets/photos/05-montana.png"
+                alt="Mami y su hijo frente a las montañas verdes"
+                loading="lazy"
+                style="object-position: center 30%;"
+              />
+            </div>
+            <div class="photo-meta">
+              <span class="photo-tag">Aire puro</span>
+              <p class="photo-caption">Entre montañas y verde, siempre iluminas cualquier paisaje.</p>
+            </div>
+          </button>
+        </article>
+
+        <article class="photo-card reveal" data-index="5">
+          <button type="button" class="photo-trigger" aria-label="Abrir recuerdo: En la mesa">
+            <div class="photo-frame ratio-landscape">
+              <img
+                src="assets/photos/06-desayuno.png"
+                alt="Desayuno en familia con café y sonrisas"
+                loading="lazy"
+                style="object-position: center 30%;"
+              />
+            </div>
+            <div class="photo-meta">
+              <span class="photo-tag">En la mesa</span>
+              <p class="photo-caption">Un buen café, buena comida y la mejor compañía del mundo.</p>
+            </div>
+          </button>
+        </article>
+
+        <article class="photo-card photo-card--featured reveal" data-index="6">
+          <button type="button" class="photo-trigger" aria-label="Abrir recuerdo: Brillo especial">
+            <div class="photo-frame ratio-portrait">
+              <img
+                src="assets/photos/07-navidad.jpg"
+                alt="Mami sonriendo frente al árbol de Navidad"
+                loading="lazy"
+                style="object-position: center 35%;"
+              />
+            </div>
+            <div class="photo-meta">
+              <span class="photo-tag">Brillo especial</span>
+              <p class="photo-caption">Gracias por llenar nuestra casa de luz, calidez y alegría todo el año.</p>
+            </div>
+          </button>
+        </article>
+      </div>
+    </section>
+
+    <!-- Interactive Love Notes Deck -->
+    <section class="notes-section" aria-labelledby="notes-heading">
+      <div class="section-header reveal">
+        <span class="section-kicker">Cartitas para ti</span>
+        <h2 class="section-title" id="notes-heading">Pequeñas cosas que amamos de ti</h2>
+      </div>
+
+      <div class="notes-deck-wrap reveal">
+        <div class="notes-stack" id="notes-stack">
+          <div class="note-card-bg note-card-bg--2" aria-hidden="true"></div>
+          <div class="note-card-bg note-card-bg--1" aria-hidden="true"></div>
+          <button type="button" class="note-card" id="note-card" aria-label="Leer siguiente nota">
+            <span class="note-number" id="note-number">01 / 05</span>
+            <p class="note-text" id="note-text">
+              Por tu paciencia infinita y la forma tan bonita en que siempre encuentras una solución para todo.
+            </p>
+            <span class="note-hint">Toca la tarjeta para ver la siguiente →</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Closing Letter -->
+    <section class="letter-section" aria-labelledby="letter-heading">
+      <article class="letter-paper reveal">
+        <span class="letter-date">En tu día especial</span>
+        <h2 class="letter-title" id="letter-heading">Gracias por tanto, Mami</h2>
+        <div class="letter-body">
+          <p>
+            Hoy celebramos tu vida, tu sonrisa y todo el amor que nos das cada día sin pedir nada a cambio.
+          </p>
+          <p>
+            Cada foto en esta página es solo una pequeña muestra de lo afortunados que somos de caminar la vida contigo. Deseamos que este año te traiga mucha salud, tranquilidad y motivos para sonreír.
+          </p>
+        </div>
+        <p class="letter-signoff">
+          Con todo nuestro amor,<br />
+          <em>Tu familia</em>
+        </p>
+      </article>
+    </section>
+
+    <footer class="footer">
+      <p>Hecho especialmente para ti · Feliz Cumpleaños</p>
+    </footer>
+  </main>
+
+  <!-- Lightbox Modal -->
+  <div
+    class="lightbox"
+    id="lightbox"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="lightbox-caption"
+    hidden
+  >
+    <div class="lightbox-backdrop" id="lightbox-backdrop"></div>
+    <div class="lightbox-content">
+      <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Cerrar foto">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
+        </svg>
+      </button>
+
+      <div class="lightbox-stage">
+        <button type="button" class="lightbox-nav lightbox-prev" id="lightbox-prev" aria-label="Foto anterior">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M12.5 15L7.5 10l5-5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+
+        <figure class="lightbox-figure">
+          <img id="lightbox-img" src="" alt="" />
+          <figcaption class="lightbox-caption">
+            <span class="lightbox-tag" id="lightbox-tag"></span>
+            <p id="lightbox-caption"></p>
+          </figcaption>
+        </figure>
+
+        <button type="button" class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="Siguiente foto">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M7.5 15l5-5-5-5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
