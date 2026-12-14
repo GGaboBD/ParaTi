@@ -85,6 +85,11 @@ body::before {
   z-index: 60;
 }
 
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
 .page {
   width: 100%;
   max-width: 1040px;
@@ -794,31 +799,85 @@ body::before {
    ========================================================================== */
 
 @media (max-width: 720px) {
+  .page {
+    padding: 0 18px;
+  }
+
   .hero {
     min-height: auto;
-    padding: 56px 0 36px;
+    padding: 48px 0 32px;
+  }
+
+  .hero-subtitle {
+    font-size: 1rem;
+    margin-bottom: 28px;
+  }
+
+  .section-header {
+    margin-bottom: 32px;
+  }
+
+  .gallery-section {
+    padding: 36px 0 64px;
   }
 
   .gallery-grid {
     grid-template-columns: 1fr;
-    gap: 24px;
+    gap: 22px;
   }
 
   .photo-card:nth-child(even) {
     margin-top: 0;
   }
 
+  .notes-section {
+    padding: 28px 0 64px;
+  }
+
+  .note-card {
+    min-height: 200px;
+    padding: 24px 22px 20px;
+  }
+
+  .letter-section {
+    padding: 12px 0 56px;
+  }
+
   .letter-paper {
-    padding: 32px 24px;
+    padding: 28px 22px;
+  }
+
+  .lightbox {
+    padding: 16px;
   }
 
   .lightbox-stage {
-    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+  }
+
+  .lightbox-figure {
+    order: 1;
+    flex: 1 1 100%;
+    padding: 10px 10px 16px;
+  }
+
+  .lightbox-figure img {
+    max-height: 64vh;
+  }
+
+  .lightbox-prev {
+    order: 2;
+  }
+
+  .lightbox-next {
+    order: 3;
   }
 
   .lightbox-nav {
-    width: 36px;
-    height: 36px;
+    width: 44px;
+    height: 44px;
   }
 }
 

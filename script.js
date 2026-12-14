@@ -229,4 +229,28 @@
     if (event.key === "ArrowLeft") renderLightbox(activePhotoIndex - 1);
     if (event.key === "ArrowRight") renderLightbox(activePhotoIndex + 1);
   });
+
+  // Touch swipe support in lightbox for mobile phones
+  let touchStartX = 0;
+  lightbox.addEventListener(
+    "touchstart",
+    (event) => {
+      if (event.touches.length === 1) {
+        touchStartX = event.touches[0].clientX;
+      }
+    },
+    { passive: true }
+  );
+
+  lightbox.addEventListener(
+    "touchend",
+    (event) => {
+      if (lightbox.hidden || event.changedTouches.length !== 1) return;
+      const deltaX = event.changedTouches[0].clientX - touchStartX;
+      if (Math.abs(deltaX) > 48) {
+        renderLightbox(deltaX < 0 ? activePhotoIndex + 1 : activePhotoIndex - 1);
+      }
+    },
+    { passive: true }
+  );
 })();
